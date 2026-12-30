@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #14302b; color: #f3efe2; font-family: system-ui, sans-serif; }
+h1 { text-align: center; font: 2.6rem Georgia, serif; color: #f2b84b; animation: glow 3s ease-in-out infinite alternate; }
+main { display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; align-items: flex-start; }
+.panel, .paper { width: min(380px, 100%); }
+input:not([type=checkbox]), button { width: 100%; padding: 12px; margin: 6px 0; font-size: 1rem; border: 0; border-radius: 6px; }
+button { background: #f2b84b; color: #14302b; font-weight: 700; cursor: pointer; transition: transform .15s; }
+button:hover { transform: translateY(-2px); }
+button:active { transform: scale(.97); }
+ul { list-style: none; padding: 0; }
+li, .row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+#cart li { animation: slide .3s ease-out; }
+li button { width: auto; padding: 4px 10px; margin: 0; }
+#history { max-height: 220px; overflow: auto; }
+#error { color: #ffb4a8; }
+.paper { background: #fffdf7; color: #222; padding: 24px; text-align: center; font-family: "Courier New", monospace; box-shadow: 0 16px 40px #0006; }
+.paper.printing { animation: print 1.4s steps(28) both; }
+.row { text-align: left; }
+.total { font-size: 1.25rem; font-weight: 700; border-top: 2px dashed #222; margin-top: 6px; }
+#qr { width: 180px; max-width: 100%; }
+.thanks { font-weight: 700; animation: pop .8s 1.4s both; }
+@keyframes print { from { clip-path: inset(0 0 100% 0); transform: translateY(-30px); } to { clip-path: inset(0); transform: none; } }
+@keyframes slide { from { opacity: 0; transform: translateX(-20px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.5); } }
+@keyframes glow { to { text-shadow: 0 0 18px #f2b84b; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media print { body { background: #fff; padding: 0; } h1, .panel, #print { display: none; } .paper { box-shadow: none; animation: none !important; } }

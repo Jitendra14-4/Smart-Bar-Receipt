@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ bar_name }} billing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>{{ bar_name }}</h1>
+  <main>
+    <section class="panel">
+      <h2>New bill</h2>
+      <form id="addForm">
+        <input id="name" placeholder="Product name" required maxlength="60">
+        <input id="amount" type="number" placeholder="Amount (₹)" min="1" step="0.01" required>
+        <button>Add product</button>
+      </form>
+      <ul id="cart"></ul>
+      <label><input type="checkbox" id="charge"> Customer agrees to 1% bar charge</label>
+      <button id="show">Show receipt</button>
+      <p id="error" role="alert"></p>
+      <h2>Saved receipts</h2>
+      <ul id="history"></ul>
+    </section>
+
+    <section id="receipt" class="paper" hidden>
+      <h2 id="rBar"></h2>
+      <p id="rMeta"></p>
+      <div id="rItems"></div>
+      <hr>
+      <div id="rTotals"></div>
+      <img id="qr" alt="UPI payment QR code">
+      <p>Scan with any UPI app to pay</p>
+      <p class="thanks">Thank you! Come again 🍻</p>
+      <button id="print">Print receipt</button>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
